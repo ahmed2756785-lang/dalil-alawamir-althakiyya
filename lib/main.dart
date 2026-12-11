@@ -352,6 +352,26 @@ class _BuilderPageState extends State<BuilderPage> {
                     label: const Text('اسأل عن النواقص'),
                     onPressed: () => _addTaskInstruction('إذا كانت هناك معلومات أساسية ناقصة، فاسألني عنها أولاً ولا تفترض تفاصيل غير مؤكدة.'),
                   ),
+                  ActionChip(
+                    avatar: const Icon(Icons.warning_amber_rounded, size: 17, color: kPrimary),
+                    label: const Text('حلّل المخاطر'),
+                    onPressed: () => _addTaskInstruction('حلّل المخاطر المحتملة، وقدّر أثرها واحتمال حدوثها، واقترح إجراءات عملية للوقاية والتعامل معها.'),
+                  ),
+                  ActionChip(
+                    avatar: const Icon(Icons.calendar_month_rounded, size: 17, color: kPrimary),
+                    label: const Text('جدول زمني'),
+                    onPressed: () => _addTaskInstruction('أنشئ جدولاً زمنياً واقعياً بمراحل ومواعيد ومدد تقديرية ونقاط مراجعة واضحة.'),
+                  ),
+                  ActionChip(
+                    avatar: const Icon(Icons.lightbulb_outline_rounded, size: 17, color: kPrimary),
+                    label: const Text('أمثلة تطبيقية'),
+                    onPressed: () => _addTaskInstruction('أرفق أمثلة تطبيقية واقعية ومتدرجة، واشرح كيف أطبق كل مثال خطوة بخطوة.'),
+                  ),
+                  ActionChip(
+                    avatar: const Icon(Icons.summarize_rounded, size: 17, color: kPrimary),
+                    label: const Text('ملخص تنفيذي'),
+                    onPressed: () => _addTaskInstruction('ابدأ بملخص تنفيذي موجز يوضح الهدف والنتائج والتوصيات وأهم الخطوات التالية.'),
+                  ),
                 ],
               ),
               const SizedBox(height: 16),
