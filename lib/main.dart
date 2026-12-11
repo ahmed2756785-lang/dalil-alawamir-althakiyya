@@ -278,6 +278,16 @@ class _BuilderPageState extends State<BuilderPage> {
     super.dispose();
   }
 
+  void _addTaskInstruction(String instruction) {
+    final current = _taskController.text.trim();
+    final updated = current.isEmpty ? instruction : '$current\\n$instruction';
+    _taskController.value = TextEditingValue(
+      text: updated,
+      selection: TextSelection.collapsed(offset: updated.length),
+    );
+    setState(() {});
+  }
+
   void _generate() {
     final task = _taskController.text.trim();
     if (task.isEmpty) {
@@ -315,6 +325,35 @@ class _BuilderPageState extends State<BuilderPage> {
               const SizedBox(height: 16),
               _fieldLabel('3. حدّد المهمة'),
               TextField(controller: _taskController, minLines: 3, maxLines: 5, decoration: const InputDecoration(hintText: 'مثال: أعد خطة تسويقية لمتجر إلكتروني لمدة شهر...')),
+              const SizedBox(height: 9),
+              const Text('أدوات تعزيز المهمة', style: TextStyle(color: kMuted, fontSize: 12, fontWeight: FontWeight.w800)),
+              const SizedBox(height: 7),
+              Wrap(
+                spacing: 7,
+                runSpacing: 7,
+                children: [
+                  ActionChip(
+                    avatar: const Icon(Icons.checklist_rounded, size: 17, color: kPrimary),
+                    label: const Text('خطوات تنفيذية'),
+                    onPressed: () => _addTaskInstruction('قسّم التنفيذ إلى خطوات عملية مرتبة، وحدّد ناتجاً واضحاً لكل خطوة.'),
+                  ),
+                  ActionChip(
+                    avatar: const Icon(Icons.compare_arrows_rounded, size: 17, color: kPrimary),
+                    label: const Text('قارن البدائل'),
+                    onPressed: () => _addTaskInstruction('اقترح ثلاثة بدائل مناسبة، وقارن مزايا وعيوب كل بديل، ثم برّر التوصية الأفضل.'),
+                  ),
+                  ActionChip(
+                    avatar: const Icon(Icons.verified_rounded, size: 17, color: kPrimary),
+                    label: const Text('معايير الجودة'),
+                    onPressed: () => _addTaskInstruction('ضع معايير واضحة لقياس جودة النتيجة، وتحقق من الدقة والاكتمال وقابلية التطبيق قبل تقديمها.'),
+                  ),
+                  ActionChip(
+                    avatar: const Icon(Icons.help_outline_rounded, size: 17, color: kPrimary),
+                    label: const Text('اسأل عن النواقص'),
+                    onPressed: () => _addTaskInstruction('إذا كانت هناك معلومات أساسية ناقصة، فاسألني عنها أولاً ولا تفترض تفاصيل غير مؤكدة.'),
+                  ),
+                ],
+              ),
               const SizedBox(height: 16),
               _fieldLabel('4. صيغة المخرجات'),
               DropdownButtonFormField<String>(value: _format, isExpanded: true, items: _formats.map((e) => DropdownMenuItem(value: e, child: Text(e))).toList(), onChanged: (v) => setState(() => _format = v ?? _format)),
