@@ -34,6 +34,9 @@ jobs:
             flutter create . --platforms=android --org com.ahmedali --project-name dalil_alawamer
           fi
 
+      - name: Apply branded Android launcher icon and Arabic app name
+        run: bash tooling/configure_android_branding.sh
+
       - name: Set up Java
         uses: actions/setup-java@v5
         with:
